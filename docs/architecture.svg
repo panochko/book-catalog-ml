@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 290" width="990" height="290" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0969da"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="988" height="288" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <g fill="#f6f8fa" stroke="#57606a" stroke-width="1.5">
+    <rect x="30" y="65" width="100" height="50" rx="25"/>
+    <rect x="200" y="50" width="210" height="80" rx="8"/>
+    <rect x="840" y="65" width="120" height="50" rx="8"/>
+    <rect x="235" y="205" width="140" height="50" rx="8"/>
+  </g>
+  <rect x="520" y="50" width="210" height="80" rx="8" fill="#f0f7ff" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="520" y="205" width="210" height="50" rx="8" fill="#f0f7ff" stroke="#0969da" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="840" y="65" width="120" height="50" rx="8" fill="#f0f7ff" stroke="#0969da" stroke-width="1.5"/>
+
+  <g fill="#24292f" text-anchor="middle" dominant-baseline="middle">
+    <text x="80" y="90">Клиент</text>
+    <text x="305" y="80" font-weight="600">Spring Boot</text>
+    <text x="305" y="104" font-size="13" fill="#57606a">REST API · A/B-эксперимент</text>
+    <text x="625" y="80" font-weight="600">ML-сервис</text>
+    <text x="625" y="104" font-size="13" fill="#57606a">FastAPI · HF · LangGraph</text>
+    <text x="900" y="90">Qdrant</text>
+    <text x="305" y="230">PostgreSQL</text>
+    <text x="625" y="230">LLM (OpenAI API / vLLM)</text>
+  </g>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="130" y1="90" x2="198" y2="90"/>
+    <line x1="410" y1="90" x2="518" y2="90"/>
+    <line x1="305" y1="130" x2="305" y2="203"/>
+  </g>
+  <g stroke="#0969da" stroke-width="1.5" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="730" y1="90" x2="838" y2="90"/>
+  </g>
+  <line x1="625" y1="130" x2="625" y2="203" stroke="#0969da" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-blue)"/>
+
+  <g fill="#57606a" font-size="13" text-anchor="middle">
+    <text x="164" y="80">HTTP / JSON</text>
+    <text x="464" y="80">HTTP</text>
+    <text x="784" y="80">векторы</text>
+  </g>
+  <g fill="#57606a" font-size="13">
+    <text x="318" y="172">JPA</text>
+    <text x="638" y="172" fill="#0969da">RAG-контекст</text>
+  </g>
+  <text x="464" y="152" font-size="12" fill="#57606a" text-anchor="middle">индексация · поиск · рекомендации</text>
+</svg>

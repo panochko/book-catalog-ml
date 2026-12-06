@@ -1,0 +1,8 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+qdrant-client==1.20.0
+numpy==2.5.5
+pydantic-settings==2.16.4
+langgraph==1.2.25
+langchain-core==1.9.1
+langchain-openai==1.8.7
