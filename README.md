@@ -239,3 +239,21 @@ GitHub Actions (`.github/workflows/ci.yml`): `mvn verify`, `pytest` + оценк
 - [ ] Kubernetes-манифесты
 
 > ℹ️ Схема БД создаётся автоматически (`ddl-auto: update`), что удобно для разработки, но для рабочей среды нужны миграции, а пароли надо вынести в переменные окружения.
+
+## 🛡️ Мониторинг атак (`security-monitor/`)
+
+Приложение пишет JSON-журнал запросов, монитор на Python читает его, применяет сигнатуры и пороги
+(`monitor/rules.yml`, привязка к MITRE ATT&CK) и складывает алерты в PostgreSQL без дублей.
+С `--baseline` дополнительно работает Isolation Forest, обученный на обычном трафике.
+
+    docker compose up -d
+    python security-monitor/monitor/simulate.py --url http://localhost:8080
+    docker compose logs monitor
+
+Без Docker: `cd security-monitor && python -m monitor.simulate > demo.jsonl && python -m monitor watch demo.jsonl --once`.
+
+Правила проверены тестами на синтетическом трафике (30 обычных клиентов и 5 сценариев атак).
+Это проверка логики, а не оценка точности на реальных данных. Проверяется только URL: тела POST-запросов не анализируются.
+
+Ограничение модели аномалий на тестовом трафике: она находит клиентов, перебирающих пути, но пропускает
+флуд одним запросом (его ловит пороговое правило) и может отметить обычного клиента.

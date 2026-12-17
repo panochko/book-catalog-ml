@@ -41,6 +41,9 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/catalog
       ML_BASE_URL: http://ml:8000
       ML_REINDEX_ON_STARTUP: "true"
+      ACCESS_LOG: /logs/access.jsonl
+    volumes:
+      - logs:/logs
     depends_on:
       db:
         condition: service_healthy
@@ -49,6 +52,18 @@ services:
     ports:
       - "8080:8080"
 
+  monitor:
+    build: ./security-monitor
+    environment:
+      ALERTS_DB: postgresql+psycopg://catalog:catalog@db:5432/catalog
+    volumes:
+      - logs:/logs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
 volumes:
+  logs:
   pgdata:
   qdrant:

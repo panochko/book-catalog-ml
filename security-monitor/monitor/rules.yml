@@ -1,0 +1,11 @@
+window_seconds: 60
+signatures:
+  - {id: sqli, mitre: T1190, severity: high, regex: "(?:union\\s+(?:all\\s+)?select|'\\s*or\\s+'?\\d|sleep\\(\\d|information_schema)"}
+  - {id: traversal, mitre: T1190, severity: high, regex: "(?:\\.\\./|/etc/passwd)"}
+  - {id: xss, mitre: T1190, severity: medium, regex: "(?:<script|javascript:|onerror\\s*=)"}
+  - {id: probe, mitre: T1595, severity: medium, regex: "(?:/\\.env|/\\.git|wp-login|phpmyadmin|/actuator)"}
+  - {id: admin-access, mitre: T1190, severity: medium, regex: "^/api/admin"}
+thresholds:
+  - {id: error-burst, mitre: T1595, severity: medium, min_status: 400, count: 20}
+  - {id: flood, mitre: T1499, severity: medium, count: 120}
+  - {id: enumeration, mitre: T1213, severity: low, path_regex: "^/api/books/\\d+$", distinct_paths: 30}
