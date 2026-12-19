@@ -1,4 +1,4 @@
-"""Рекомендации: профиль пользователя из истории событий и MMR-переранжирование."""
+"""Recommendations: a user profile from the event history and MMR re-ranking."""
 
 from dataclasses import replace
 
@@ -13,14 +13,14 @@ CANDIDATE_FACTOR = 5
 
 
 def event_weight(event: str, age_days: float, half_life_days: float) -> float:
-    """Вес события: базовый вес по типу, который убывает вдвое каждые half_life_days."""
+    """Event weight: a base weight by type that halves every half_life_days."""
     return EVENT_WEIGHTS[event] * 0.5 ** (age_days / half_life_days)
 
 
 def user_profile(
     history: list[HistoryItem], vectors: dict[int, np.ndarray], half_life_days: float
 ) -> np.ndarray | None:
-    """Нормированная взвешенная сумма векторов книг из истории; None, если ни одной нет в индексе."""
+    """Normalized weighted sum of the vectors of books in the history; None if none of them is in the index."""
     weighted = [
         event_weight(item.event, item.age_days, half_life_days) * vectors[item.book_id]
         for item in history
@@ -33,10 +33,10 @@ def user_profile(
 
 
 def mmr(candidates: list[Hit], profile: np.ndarray, limit: int, relevance_weight: float) -> list[Hit]:
-    """Maximal Marginal Relevance: жадно выбирает книги, балансируя близость к профилю и непохожесть на уже выбранные.
+    """Maximal Marginal Relevance: greedily picks books, balancing closeness to the profile and dissimilarity to those already picked.
 
-    relevance_weight=1 даёт обычное ранжирование по сходству; чем меньше, тем разнообразнее выдача.
-    В результате score равен косинусному сходству с профилем.
+    relevance_weight=1 gives plain ranking by similarity; the lower it is, the more diverse the results.
+    The resulting score equals the cosine similarity to the profile.
     """
     matrix = np.stack([candidate.vector for candidate in candidates])
     relevance = matrix @ profile
@@ -54,7 +54,7 @@ def mmr(candidates: list[Hit], profile: np.ndarray, limit: int, relevance_weight
 def recommend(
     store: VectorStore, history: list[HistoryItem], limit: int, diversity: float, half_life_days: float
 ) -> list[Hit]:
-    """Персональные рекомендации; пустой список, если по истории нельзя построить профиль."""
+    """Personalized recommendations; an empty list if no profile can be built from the history."""
     profile = user_profile(history, store.vectors({item.book_id for item in history}), half_life_days)
     if profile is None:
         return []

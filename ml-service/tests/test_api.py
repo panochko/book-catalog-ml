@@ -67,7 +67,7 @@ def test_recommend_validates_event_type(api):
 
 
 def test_upsert_single_book_and_delete(api):
-    book = {"title": "Космическая опера", "author": "Тест", "genre": "Фантастика", "description": "Корабли и звёзды."}
+    book = {"title": "Space Opera", "author": "Test", "genre": "Science fiction", "description": "Ships and stars."}
     assert api.put("/books/1000", json=book).status_code == 204
     assert api.get("/books/1000/similar").status_code == 200
     assert api.delete("/books/1000").status_code == 204
@@ -82,7 +82,7 @@ def test_upsert_is_idempotent(api, books):
 
 def test_ask_uses_llm_and_returns_sources(api):
     body = api.post("/ask", json={"question": "Что почитать про многопоточность в Java?"}).json()
-    assert body["answer"] == "Рекомендую [1]."
+    assert body["answer"] == "I recommend [1]."
     assert body["llm_enabled"] is True
     assert len(body["sources"]) == 5 and {"id", "title", "author", "score"} <= set(body["sources"][0])
 
@@ -95,7 +95,7 @@ def test_ask_without_llm_returns_only_sources(books):
 
 
 def test_ask_skips_llm_when_nothing_is_relevant(books):
-    app = create_app(settings(rag_min_score=0.99), llm=FakeListChatModel(responses=["не должно вызваться"]))
+    app = create_app(settings(rag_min_score=0.99), llm=FakeListChatModel(responses=["must not be called"]))
     with TestClient(app) as client:
         client.put("/books", json={"books": [{"id": 1, **books[0]}]})
         body = client.post("/ask", json={"question": "драконы и магия"}).json()

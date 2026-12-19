@@ -3,16 +3,16 @@ package ru.itmo.catalog.dto;
 import java.util.List;
 
 /**
- * Итоги A/B-эксперимента: тестовая группа (персональные рекомендации) против контрольной (популярные книги).
- * Сравнение показателей {@code null}, пока в одной из групп нет пользователей.
+ * A/B experiment results: treatment group (personalized recommendations) versus control (popular books).
+ * The metric comparison is {@code null} while either group has no users.
  *
- * @param variants     показатели групп
- * @param absoluteLift разность конверсий TREATMENT − CONTROL
- * @param relativeLift относительный прирост конверсии; {@code null}, если конверсия контроля нулевая
- * @param pValue       двусторонний p-value z-теста для двух долей
- * @param ciLow        нижняя граница 95% доверительного интервала разности конверсий
- * @param ciHigh       верхняя граница 95% доверительного интервала разности конверсий
- * @param significant  значима ли разница на уровне 5%
+ * @param variants     group metrics
+ * @param absoluteLift conversion difference, TREATMENT − CONTROL
+ * @param relativeLift relative conversion lift; {@code null} if the control conversion is zero
+ * @param pValue       two-sided p-value of the two-proportion z-test
+ * @param ciLow        lower bound of the 95% confidence interval of the conversion difference
+ * @param ciHigh       upper bound of the 95% confidence interval of the conversion difference
+ * @param significant  whether the difference is significant at the 5% level
  */
 public record ExperimentReport(
         List<VariantStats> variants,

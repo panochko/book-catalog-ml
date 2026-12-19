@@ -17,9 +17,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Пишет по одной JSON-строке на запрос для монитора безопасности.
- * JSON-сериализация экранирует переводы строк, поэтому подделать запись журнала через URL нельзя.
- * Тела запросов и заголовки авторизации не логируются.
+ * Writes one JSON line per request for the security monitor.
+ * JSON serialization escapes line breaks, so a log entry cannot be forged through the URL.
+ * Request bodies and authorization headers are not logged.
  */
 @Component
 @RequiredArgsConstructor

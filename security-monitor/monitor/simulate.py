@@ -1,6 +1,6 @@
-"""Размеченный трафик: обычные клиенты и пять сценариев атак.
+"""Labeled traffic: normal clients and five attack scenarios.
 
-По умолчанию пишет синтетический журнал. С --url шлёт запросы только на локальный стенд.
+By default writes a synthetic log. With --url, sends requests only to a local test bench.
 """
 import argparse
 import json
@@ -48,7 +48,7 @@ def events(seed, with_attacks):
 
 def send(base):
     if urlsplit(base).hostname not in {"localhost", "127.0.0.1"}:
-        sys.exit("симулятор работает только с локальным стендом")
+        sys.exit("the simulator only works with a local test bench")
     for _, path, query, _, _ in attacks():
         try:
             urllib.request.urlopen(f"{base}{quote(path)}?{query}", timeout=5).close()

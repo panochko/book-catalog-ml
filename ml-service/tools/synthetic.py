@@ -1,4 +1,4 @@
-"""Генератор синтетических пользователей: у каждого 1–2 любимых жанра, события растянуты по времени."""
+"""Synthetic user generator: each user has 1–2 favorite genres, with events spread over time."""
 
 import json
 import random
@@ -14,7 +14,7 @@ HISTORY_DAYS = 60
 
 @dataclass(frozen=True)
 class Event:
-    """Событие пользователя; book — индекс книги в списке каталога, age_days — давность."""
+    """A user event; book is the book's index in the catalog list, age_days is its age."""
 
     user: str
     book: int
@@ -23,14 +23,14 @@ class Event:
 
 
 def load_books() -> list[dict]:
-    """Читает демонстрационный каталог."""
+    """Reads the demo catalog."""
     return json.loads(BOOKS_FILE.read_text(encoding="utf-8"))
 
 
 def generate(books: list[dict], users: int = 200, seed: int = 42) -> tuple[list[Event], dict[str, list[str]]]:
-    """Возвращает события (по пользователям, от старых к новым) и любимые жанры каждого пользователя.
+    """Returns events (grouped by user, oldest to newest) and each user's favorite genres.
 
-    Книги внутри жанра выбираются с тяжёлым хвостом популярности, поэтому в каталоге есть хиты.
+    Books within a genre are picked with a heavy-tailed popularity, so the catalog has hits.
     """
     rng = random.Random(seed)
     by_genre: dict[str, list[int]] = {}

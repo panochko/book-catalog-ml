@@ -1,10 +1,10 @@
 package ru.itmo.catalog.dto;
 
 /**
- * Книга в выдаче поиска или рекомендаций.
+ * A book in search or recommendation results.
  *
- * @param book  книга
- * @param score сходство с запросом или профилем (косинус, до 1); {@code null} для неперсональных выдач
+ * @param book  book
+ * @param score similarity to the query or profile (cosine, up to 1); {@code null} for non-personalized results
  */
 public record ScoredBook(BookResponse book, Double score) {
 }

@@ -3,10 +3,10 @@ package ru.itmo.catalog.dto;
 import ru.itmo.catalog.domain.Variant;
 
 /**
- * Число уникальных пользователей в группе эксперимента.
+ * Number of unique users in an experiment group.
  *
- * @param variant группа
- * @param users   число пользователей
+ * @param variant group
+ * @param users   number of users
  */
 public record VariantCount(Variant variant, Long users) {
 }

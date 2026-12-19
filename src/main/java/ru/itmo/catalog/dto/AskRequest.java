@@ -4,9 +4,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * Вопрос ассистенту библиотекаря.
+ * A question to the librarian assistant.
  *
- * @param question вопрос на естественном языке
+ * @param question question in natural language
  */
 public record AskRequest(@NotBlank @Size(max = 500) String question) {
 }

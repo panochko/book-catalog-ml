@@ -20,8 +20,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Рекомендации с A/B-экспериментом: тестовая группа получает персональные рекомендации ML-сервиса,
- * контрольная и пользователи без истории — самые популярные книги.
+ * Recommendations with an A/B experiment: the treatment group gets personalized recommendations from the ML service,
+ * while the control group and users without history get the most popular books.
  */
 @Slf4j
 @Service
@@ -37,12 +37,12 @@ public class RecommendationService {
     private final MlClient ml;
 
     /**
-     * Подбирает книги пользователю. Если ML-сервис недоступен, тестовая группа получает популярные книги,
-     * а показ всё равно засчитывается ей по принципу intention-to-treat.
+     * Picks books for a user. If the ML service is unavailable, the treatment group gets popular books,
+     * and the exposure is still counted for it (intention-to-treat).
      *
-     * @param userId идентификатор пользователя
-     * @param limit  сколько книг вернуть
-     * @return рекомендации, группа эксперимента и признак персонализации
+     * @param userId user identifier
+     * @param limit  how many books to return
+     * @return recommendations, experiment group and personalization flag
      */
     public RecommendationResponse recommend(String userId, int limit) {
         List<HistoryEvent> history = interactions.recentHistory(userId, PageRequest.ofSize(HISTORY_LIMIT));
@@ -58,7 +58,7 @@ public class RecommendationService {
                     return new RecommendationResponse(variant, true, items);
                 }
             } catch (MlUnavailableException e) {
-                log.warn("Рекомендации ML недоступны, показаны популярные книги: {}", e.getMessage());
+                log.warn("ML recommendations unavailable, showing popular books: {}", e.getMessage());
             }
         }
         Set<Long> seen = history.stream().map(HistoryEvent::bookId).collect(Collectors.toSet());

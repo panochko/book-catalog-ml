@@ -18,9 +18,9 @@ import ru.itmo.catalog.repository.BookRepository;
 import java.util.List;
 
 /**
- * Держит векторный индекс ML-сервиса в соответствии с каталогом.
- * Изменения отправляются асинхронно после фиксации транзакции; сбой индексации не мешает записи в БД,
- * а расхождение устраняется полной переиндексацией.
+ * Keeps the ML service's vector index in sync with the catalog.
+ * Changes are sent asynchronously after the transaction commits; an indexing failure does not block the DB write,
+ * and any drift is fixed by a full reindex.
  */
 @Slf4j
 @Component
@@ -36,43 +36,43 @@ public class BookIndexer {
     private boolean reindexOnStartup;
 
     /**
-     * Индексирует созданную или изменённую книгу.
+     * Indexes a created or changed book.
      *
-     * @param event событие со снимком книги
+     * @param event event with a book snapshot
      */
     @Async
     @TransactionalEventListener
     public void onUpserted(BookEvents.Upserted event) {
-        run("индексация книги " + event.doc().id(), () -> ml.upsert(List.of(event.doc())));
+        run("indexing book " + event.doc().id(), () -> ml.upsert(List.of(event.doc())));
     }
 
     /**
-     * Удаляет книгу из индекса.
+     * Removes a book from the index.
      *
-     * @param event событие удаления
+     * @param event deletion event
      */
     @Async
     @TransactionalEventListener
     public void onDeleted(BookEvents.Deleted event) {
-        run("удаление книги " + event.id(), () -> ml.delete(event.id()));
+        run("removing book " + event.id(), () -> ml.delete(event.id()));
     }
 
     /**
-     * Полностью переиндексирует каталог при старте, если включено {@code ml.reindex-on-startup}.
+     * Fully reindexes the catalog on startup if {@code ml.reindex-on-startup} is enabled.
      */
     @Async
     @EventListener(ApplicationReadyEvent.class)
     public void onReady() {
         if (reindexOnStartup) {
-            run("начальная индексация", this::reindexAll);
+            run("initial indexing", this::reindexAll);
         }
     }
 
     /**
-     * Отправляет весь каталог в индекс пакетами.
+     * Sends the whole catalog to the index in batches.
      *
-     * @return число отправленных книг
-     * @throws MlUnavailableException если ML-сервис недоступен
+     * @return number of books sent
+     * @throws MlUnavailableException if the ML service is unavailable
      */
     public int reindexAll() {
         int total = 0;
@@ -86,7 +86,7 @@ public class BookIndexer {
             total += page.getNumberOfElements();
             pageable = page.nextPageable();
         } while (page.hasNext());
-        log.info("В ML-индекс отправлено книг: {}", total);
+        log.info("Books sent to the ML index: {}", total);
         return total;
     }
 
@@ -94,7 +94,7 @@ public class BookIndexer {
         try {
             task.run();
         } catch (RuntimeException e) {
-            log.warn("ML-индекс: {} не выполнена: {}", action, e.getMessage());
+            log.warn("ML index: {} failed: {}", action, e.getMessage());
         }
     }
 }

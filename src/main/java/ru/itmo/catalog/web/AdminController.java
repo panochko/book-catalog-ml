@@ -9,7 +9,7 @@ import ru.itmo.catalog.ml.BookIndexer;
 import java.util.Map;
 
 /**
- * Служебные операции. Защиты нет: перед публикацией в сеть закрой {@code /api/admin} авторизацией.
+ * Administrative operations. There is no protection: before exposing to a network, put {@code /api/admin} behind authorization.
  */
 @RestController
 @RequestMapping("/api/admin")
@@ -19,9 +19,9 @@ public class AdminController {
     private final BookIndexer indexer;
 
     /**
-     * Полностью переиндексирует каталог в ML-сервисе.
+     * Fully reindexes the catalog in the ML service.
      *
-     * @return число отправленных книг
+     * @return number of books sent
      */
     @PostMapping("/reindex")
     public Map<String, Integer> reindex() {

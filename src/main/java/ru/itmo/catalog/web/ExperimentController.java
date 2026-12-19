@@ -8,7 +8,7 @@ import ru.itmo.catalog.dto.ExperimentReport;
 import ru.itmo.catalog.service.ExperimentService;
 
 /**
- * REST-контроллер итогов A/B-эксперимента.
+ * REST controller for A/B experiment results.
  */
 @RestController
 @RequestMapping("/api/experiments")
@@ -18,9 +18,9 @@ public class ExperimentController {
     private final ExperimentService experiments;
 
     /**
-     * Возвращает итоги эксперимента с рекомендациями.
+     * Returns the results of the recommendation experiment.
      *
-     * @return конверсии групп, прирост, p-value и доверительный интервал
+     * @return group conversions, lift, p-value and confidence interval
      */
     @GetMapping("/recommendations")
     public ExperimentReport recommendations() {

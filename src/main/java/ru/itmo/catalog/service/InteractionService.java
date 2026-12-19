@@ -15,7 +15,7 @@ import ru.itmo.catalog.repository.InteractionRepository;
 import java.time.Instant;
 
 /**
- * Запись взаимодействий пользователей с книгами.
+ * Recording users' interactions with books.
  */
 @Service
 @RequiredArgsConstructor
@@ -25,16 +25,16 @@ public class InteractionService {
     private final BookRepository books;
 
     /**
-     * Сохраняет взаимодействие.
+     * Saves an interaction.
      *
-     * @param request данные события
-     * @return идентификатор записи
-     * @throws EntityNotFoundException если книга не найдена
+     * @param request event data
+     * @return record identifier
+     * @throws EntityNotFoundException if the book is not found
      */
     @Transactional
     public InteractionResponse record(InteractionRequest request) {
         Book book = books.findById(request.bookId()).orElseThrow(
-                () -> new EntityNotFoundException("Книга с id=" + request.bookId() + " не найдена"));
+                () -> new EntityNotFoundException("Book with id=" + request.bookId() + " not found"));
         Interaction saved = interactions.save(Interaction.builder()
                 .userId(request.userId())
                 .book(book)

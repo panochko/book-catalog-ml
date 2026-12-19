@@ -1,7 +1,7 @@
 package ru.itmo.catalog.service;
 
 /**
- * Статистика сравнения двух долей (конверсий) без внешних зависимостей.
+ * Statistics for comparing two proportions (conversions) without external dependencies.
  */
 public final class ExperimentStats {
 
@@ -11,22 +11,22 @@ public final class ExperimentStats {
     }
 
     /**
-     * Доверительный интервал.
+     * Confidence interval.
      *
-     * @param low  нижняя граница
-     * @param high верхняя граница
+     * @param low  lower bound
+     * @param high upper bound
      */
     public record Interval(double low, double high) {
     }
 
     /**
-     * Двусторонний p-value z-теста для разности двух долей с объединённой дисперсией.
+     * Two-sided p-value of the z-test for the difference of two proportions with pooled variance.
      *
-     * @param x1 успехи в первой группе
-     * @param n1 размер первой группы, больше нуля
-     * @param x2 успехи во второй группе
-     * @param n2 размер второй группы, больше нуля
-     * @return p-value; 1, если дисперсия нулевая
+     * @param x1 successes in the first group
+     * @param n1 size of the first group, greater than zero
+     * @param x2 successes in the second group
+     * @param n2 size of the second group, greater than zero
+     * @return p-value; 1 if the variance is zero
      */
     public static double pValue(long x1, long n1, long x2, long n2) {
         double pooled = (double) (x1 + x2) / (n1 + n2);
@@ -39,13 +39,13 @@ public final class ExperimentStats {
     }
 
     /**
-     * 95% доверительный интервал разности долей p2 − p1 (формула Вальда с раздельными дисперсиями).
+     * 95% confidence interval of the proportion difference p2 − p1 (Wald formula with unpooled variances).
      *
-     * @param x1 успехи в первой группе
-     * @param n1 размер первой группы, больше нуля
-     * @param x2 успехи во второй группе
-     * @param n2 размер второй группы, больше нуля
-     * @return интервал разности
+     * @param x1 successes in the first group
+     * @param n1 size of the first group, greater than zero
+     * @param x2 successes in the second group
+     * @param n2 size of the second group, greater than zero
+     * @return interval of the difference
      */
     public static Interval differenceInterval(long x1, long n1, long x2, long n2) {
         double p1 = (double) x1 / n1;
@@ -55,10 +55,10 @@ public final class ExperimentStats {
     }
 
     /**
-     * Дополнительная функция ошибок для x ≥ 0, аппроксимация Абрамовица и Стегуна 7.1.26 (погрешность до 1.5e-7).
+     * Complementary error function for x ≥ 0, Abramowitz and Stegun approximation 7.1.26 (error up to 1.5e-7).
      *
-     * @param x аргумент, не меньше нуля
-     * @return значение erfc(x)
+     * @param x argument, not less than zero
+     * @return the value of erfc(x)
      */
     static double erfc(double x) {
         double t = 1 / (1 + 0.3275911 * x);

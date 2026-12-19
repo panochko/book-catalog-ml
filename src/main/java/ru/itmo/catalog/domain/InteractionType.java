@@ -1,16 +1,16 @@
 package ru.itmo.catalog.domain;
 
 /**
- * Тип взаимодействия пользователя с книгой; чем сильнее сигнал, тем больше его вес в профиле интересов.
+ * Type of a user's interaction with a book; the stronger the signal, the greater its weight in the interest profile.
  */
 public enum InteractionType {
 
-    /** Просмотр или переход на карточку книги. */
+    /** Viewing or opening the book page. */
     VIEW,
 
-    /** Книга понравилась. */
+    /** The user liked the book. */
     LIKE,
 
-    /** Книга куплена. */
+    /** The user bought the book. */
     PURCHASE
 }

@@ -10,7 +10,7 @@ import ru.itmo.catalog.ml.MlClient;
 import java.util.List;
 
 /**
- * Поиск по смыслу, похожие книги и ассистент: результаты ML-сервиса сопоставляются с книгами из БД.
+ * Semantic search, similar books and the assistant: ML service results are matched with books from the DB.
  */
 @Service
 @RequiredArgsConstructor
@@ -20,23 +20,23 @@ public class DiscoveryService {
     private final BookService books;
 
     /**
-     * Ищет книги по смыслу запроса.
+     * Searches for books by the meaning of the query.
      *
-     * @param query текст запроса
-     * @param limit максимум результатов
-     * @return книги по убыванию релевантности
+     * @param query query text
+     * @param limit maximum number of results
+     * @return books in descending order of relevance
      */
     public List<ScoredBook> semanticSearch(String query, int limit) {
         return books.scored(ml.search(query, limit));
     }
 
     /**
-     * Подбирает книги, похожие на заданную.
+     * Finds books similar to the given one.
      *
-     * @param bookId идентификатор книги
-     * @param limit  максимум результатов
-     * @return похожие книги
-     * @throws EntityNotFoundException если книга не найдена
+     * @param bookId book identifier
+     * @param limit  maximum number of results
+     * @return similar books
+     * @throws EntityNotFoundException if the book is not found
      */
     public List<ScoredBook> similar(Long bookId, int limit) {
         books.get(bookId);
@@ -44,10 +44,10 @@ public class DiscoveryService {
     }
 
     /**
-     * Отвечает на вопрос о каталоге с опорой на найденные книги.
+     * Answers a question about the catalog based on the books found.
      *
-     * @param question вопрос
-     * @return ответ и книги-источники
+     * @param question question
+     * @return the answer and source books
      */
     public AskResponse ask(String question) {
         MlClient.Answer answer = ml.ask(question);

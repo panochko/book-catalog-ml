@@ -13,16 +13,16 @@ import ru.itmo.catalog.dto.VariantCount;
 import java.util.List;
 
 /**
- * Репозиторий взаимодействий пользователей с книгами.
+ * Repository of users' interactions with books.
  */
 public interface InteractionRepository extends JpaRepository<Interaction, Long> {
 
     /**
-     * Последние события пользователя, новые первыми.
+     * The user's latest events, newest first.
      *
-     * @param userId   идентификатор пользователя
-     * @param pageable ограничение размера выборки
-     * @return события
+     * @param userId   user identifier
+     * @param pageable result size limit
+     * @return events
      */
     @Query("""
             select new ru.itmo.catalog.dto.HistoryEvent(i.book.id, i.type, i.createdAt)
@@ -30,19 +30,19 @@ public interface InteractionRepository extends JpaRepository<Interaction, Long> 
     List<HistoryEvent> recentHistory(@Param("userId") String userId, Pageable pageable);
 
     /**
-     * Идентификаторы книг по убыванию числа взаимодействий.
+     * Book identifiers in descending order of interaction count.
      *
-     * @param pageable ограничение размера выборки
-     * @return идентификаторы популярных книг
+     * @param pageable result size limit
+     * @return identifiers of popular books
      */
     @Query("select i.book.id from Interaction i group by i.book.id order by count(i) desc, i.book.id")
     List<Long> popularBookIds(Pageable pageable);
 
     /**
-     * Пользователи, перешедшие в рекомендованную книгу после показа рекомендаций своей группы.
+     * Users who opened a recommended book after being shown their group's recommendations.
      *
-     * @param source источник перехода
-     * @return число пользователей по группам
+     * @param source traffic source
+     * @return number of users by group
      */
     @Query("""
             select new ru.itmo.catalog.dto.VariantCount(i.variant, count(distinct i.userId))
@@ -54,18 +54,18 @@ public interface InteractionRepository extends JpaRepository<Interaction, Long> 
     List<VariantCount> convertedUsers(@Param("source") InteractionSource source);
 
     /**
-     * Конвертировавшиеся пользователи по группам: переходы из блока рекомендаций.
+     * Converted users by group: visits from the recommendation block.
      *
-     * @return число пользователей по группам
+     * @return number of users by group
      */
     default List<VariantCount> convertedUsers() {
         return convertedUsers(InteractionSource.RECOMMENDATION);
     }
 
     /**
-     * Удаляет все взаимодействия с книгой.
+     * Deletes all interactions with a book.
      *
-     * @param bookId идентификатор книги
+     * @param bookId book identifier
      */
     @Modifying
     @Query("delete from Interaction i where i.book.id = :bookId")

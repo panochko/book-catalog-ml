@@ -5,11 +5,11 @@ import ru.itmo.catalog.domain.InteractionType;
 import java.time.Instant;
 
 /**
- * Событие из истории пользователя: вход для построения профиля интересов.
+ * An event from the user's history: input for building the interest profile.
  *
- * @param bookId    идентификатор книги
- * @param type      тип взаимодействия
- * @param createdAt момент события
+ * @param bookId    book identifier
+ * @param type      interaction type
+ * @param createdAt moment of the event
  */
 public record HistoryEvent(Long bookId, InteractionType type, Instant createdAt) {
 }

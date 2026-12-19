@@ -1,4 +1,4 @@
-"""Алерты в БД. Повторное срабатывание обновляет открытый алерт, а не создаёт новый."""
+"""Alerts in the DB. A repeated trigger updates the open alert instead of creating a new one."""
 from datetime import timedelta, timezone
 
 from sqlalchemy import Column, DateTime, Integer, MetaData, String, Table, create_engine, insert, select, update
@@ -29,7 +29,7 @@ class AlertStore:
         metadata.create_all(self.engine)
 
     def save(self, found):
-        """Возвращает только новые алерты."""
+        """Returns only new alerts."""
         new = []
         with self.engine.begin() as db:
             for a in found:

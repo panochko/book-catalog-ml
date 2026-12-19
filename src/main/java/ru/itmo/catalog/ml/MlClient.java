@@ -15,8 +15,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * HTTP-клиент ML-сервиса: индексация книг, семантический поиск, рекомендации и вопросы ассистенту.
- * Любой сбой связи или ответ с ошибкой превращается в {@link MlUnavailableException}.
+ * HTTP client of the ML service: book indexing, semantic search, recommendations and assistant questions.
+ * Any connection failure or error response is turned into a {@link MlUnavailableException}.
  */
 @Component
 public class MlClient {
@@ -24,11 +24,11 @@ public class MlClient {
     private final RestClient http;
 
     /**
-     * Создаёт клиент.
+     * Creates the client.
      *
-     * @param baseUrl        адрес ML-сервиса
-     * @param connectTimeout таймаут соединения
-     * @param readTimeout    таймаут ответа; должен покрывать вызов языковой модели
+     * @param baseUrl        ML service address
+     * @param connectTimeout connection timeout
+     * @param readTimeout    response timeout; must cover a language model call
      */
     public MlClient(@Value("${ml.base-url}") String baseUrl,
                     @Value("${ml.connect-timeout:2s}") Duration connectTimeout,
@@ -40,31 +40,31 @@ public class MlClient {
     }
 
     /**
-     * Найденная книга.
+     * A found book.
      *
-     * @param id    идентификатор книги
-     * @param score сходство с запросом или профилем
+     * @param id    book identifier
+     * @param score similarity to the query or profile
      */
     public record Hit(long id, double score) {
     }
 
     /**
-     * Книга для индексации.
+     * A book to be indexed.
      *
-     * @param id          идентификатор
-     * @param title       название
-     * @param author      автор
-     * @param genre       жанр
-     * @param description описание
-     * @param year        год издания
+     * @param id          identifier
+     * @param title       title
+     * @param author      author
+     * @param genre       genre
+     * @param description description
+     * @param year        publication year
      */
     public record Doc(long id, String title, String author, String genre, String description, Integer year) {
 
         /**
-         * Делает снимок сущности, безопасный для передачи в другой поток.
+         * Takes a snapshot of the entity that is safe to pass to another thread.
          *
-         * @param b книга
-         * @return документ для индекса
+         * @param b book
+         * @return document for the index
          */
         public static Doc from(Book b) {
             return new Doc(b.getId(), b.getTitle(), b.getAuthor(), b.getGenre(), b.getDescription(),
@@ -73,33 +73,33 @@ public class MlClient {
     }
 
     /**
-     * Событие из истории пользователя.
+     * An event from the user's history.
      *
-     * @param bookId идентификатор книги
-     * @param event  тип события: view, like или purchase
-     * @param ageDays давность события в днях
+     * @param bookId book identifier
+     * @param event  event type: view, like or purchase
+     * @param ageDays age of the event in days
      */
     public record HistoryItem(@JsonProperty("book_id") long bookId, String event,
                               @JsonProperty("age_days") double ageDays) {
     }
 
     /**
-     * Книга, использованная ассистентом как источник.
+     * A book used by the assistant as a source.
      *
-     * @param id     идентификатор
-     * @param score  релевантность
-     * @param title  название
-     * @param author автор
+     * @param id     identifier
+     * @param score  relevance
+     * @param title  title
+     * @param author author
      */
     public record Source(long id, double score, String title, String author) {
     }
 
     /**
-     * Ответ ассистента.
+     * The assistant's answer.
      *
-     * @param answer     текст; {@code null}, если языковая модель не настроена
-     * @param llmEnabled настроена ли языковая модель
-     * @param sources    использованные книги
+     * @param answer     text; {@code null} if no language model is configured
+     * @param llmEnabled whether a language model is configured
+     * @param sources    books used
      */
     public record Answer(String answer, @JsonProperty("llm_enabled") boolean llmEnabled, List<Source> sources) {
     }
@@ -108,11 +108,11 @@ public class MlClient {
     }
 
     /**
-     * Семантический поиск по смыслу запроса.
+     * Semantic search by the meaning of the query.
      *
-     * @param query текст запроса
-     * @param limit максимум результатов
-     * @return книги по убыванию релевантности
+     * @param query query text
+     * @param limit maximum number of results
+     * @return books in descending order of relevance
      */
     public List<Hit> search(String query, int limit) {
         return call(() -> http.post().uri("/search").body(Map.of("query", query, "limit", limit))
@@ -120,11 +120,11 @@ public class MlClient {
     }
 
     /**
-     * Книги, похожие на заданную.
+     * Books similar to the given one.
      *
-     * @param bookId идентификатор книги
-     * @param limit  максимум результатов
-     * @return похожие книги; пусто, если книга ещё не попала в индекс
+     * @param bookId book identifier
+     * @param limit  maximum number of results
+     * @return similar books; empty if the book is not in the index yet
      */
     public List<Hit> similar(long bookId, int limit) {
         return call(() -> {
@@ -138,11 +138,11 @@ public class MlClient {
     }
 
     /**
-     * Персональные рекомендации по истории пользователя.
+     * Personalized recommendations based on the user's history.
      *
-     * @param history события пользователя
-     * @param limit   максимум результатов
-     * @return книги в порядке показа; пусто, если по истории нельзя построить профиль
+     * @param history user events
+     * @param limit   maximum number of results
+     * @return books in display order; empty if no profile can be built from the history
      */
     public List<Hit> recommend(List<HistoryItem> history, int limit) {
         return call(() -> http.post().uri("/recommend").body(Map.of("history", history, "limit", limit))
@@ -150,10 +150,10 @@ public class MlClient {
     }
 
     /**
-     * Вопрос ассистенту: поиск книг и ответ языковой модели по ним.
+     * A question to the assistant: book search followed by a language model answer based on the results.
      *
-     * @param question вопрос
-     * @return ответ с источниками
+     * @param question question
+     * @return answer with sources
      */
     public Answer ask(String question) {
         return call(() -> http.post().uri("/ask").body(Map.of("question", question))
@@ -161,18 +161,18 @@ public class MlClient {
     }
 
     /**
-     * Добавляет или обновляет книги в индексе.
+     * Adds or updates books in the index.
      *
-     * @param docs книги, не больше 1000 за вызов
+     * @param docs books, no more than 1000 per call
      */
     public void upsert(List<Doc> docs) {
         call(() -> http.put().uri("/books").body(Map.of("books", docs)).retrieve().toBodilessEntity());
     }
 
     /**
-     * Удаляет книгу из индекса.
+     * Removes a book from the index.
      *
-     * @param id идентификатор книги
+     * @param id book identifier
      */
     public void delete(long id) {
         call(() -> http.delete().uri("/books/{id}", id).retrieve().toBodilessEntity());
@@ -182,7 +182,7 @@ public class MlClient {
         try {
             return request.get();
         } catch (RestClientException e) {
-            throw new MlUnavailableException("ML-сервис недоступен: " + e.getMessage(), e);
+            throw new MlUnavailableException("ML service is unavailable: " + e.getMessage(), e);
         }
     }
 }

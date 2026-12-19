@@ -10,16 +10,16 @@ import ru.itmo.catalog.domain.Book;
 import java.math.BigDecimal;
 
 /**
- * Тело запроса на создание или полное обновление книги.
+ * Request body for creating or fully updating a book.
  *
- * @param title           название
- * @param author          автор
- * @param isbn            ISBN, уникальный
- * @param genre           жанр
- * @param description     описание, по нему работают семантический поиск и рекомендации
- * @param publicationYear год издания
- * @param price           цена
- * @param stock           остаток на складе
+ * @param title           title
+ * @param author          author
+ * @param isbn            ISBN, unique
+ * @param genre           genre
+ * @param description     description, used by semantic search and recommendations
+ * @param publicationYear publication year
+ * @param price           price
+ * @param stock           quantity in stock
  */
 public record BookRequest(
         @NotBlank String title,
@@ -32,10 +32,10 @@ public record BookRequest(
         @PositiveOrZero int stock) {
 
     /**
-     * Переносит значения запроса в сущность.
+     * Copies the request values into the entity.
      *
-     * @param book целевая сущность
-     * @return та же сущность
+     * @param book target entity
+     * @return the same entity
      */
     public Book applyTo(Book book) {
         book.setTitle(title);

@@ -1,4 +1,4 @@
-"""Правила по сигнатурам и порогам плюс модель аномалий, обученная на обычном трафике."""
+"""Signature and threshold rules plus an anomaly model trained on normal traffic."""
 import json
 from pathlib import Path
 from urllib.parse import unquote_plus
@@ -17,7 +17,7 @@ def load_rules(path=RULES_PATH):
 
 
 def parse(lines):
-    """Битые строки пропускаются: журнал может читаться во время записи."""
+    """Broken lines are skipped: the log may be read while it is being written."""
     rows = []
     for line in lines:
         try:
@@ -95,12 +95,12 @@ def features(events):
 
 
 class AnomalyModel:
-    """Порог — худшая оценка среди обычных клиентов базового трафика."""
+    """The threshold is the worst score among normal clients in the baseline traffic."""
 
     def __init__(self, baseline):
         table = features(baseline)
         if len(table) < 20:
-            raise ValueError("для обучения нужно не меньше 20 разных IP")
+            raise ValueError("training requires at least 20 distinct IPs")
         self.model = IsolationForest(n_estimators=200, random_state=42).fit(table)
         self.threshold = (-self.model.score_samples(table)).max()
 

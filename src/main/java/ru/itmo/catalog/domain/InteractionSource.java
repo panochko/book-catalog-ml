@@ -1,13 +1,13 @@
 package ru.itmo.catalog.domain;
 
 /**
- * Откуда пользователь пришёл к книге.
+ * Where the user came to the book from.
  */
 public enum InteractionSource {
 
-    /** Обычная навигация по каталогу. */
+    /** Regular catalog navigation. */
     CATALOG,
 
-    /** Блок рекомендаций; такие события считаются конверсией в A/B-эксперименте. */
+    /** Recommendation block; such events count as conversions in the A/B experiment. */
     RECOMMENDATION
 }

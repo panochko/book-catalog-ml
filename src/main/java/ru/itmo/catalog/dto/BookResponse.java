@@ -5,17 +5,17 @@ import ru.itmo.catalog.domain.Book;
 import java.math.BigDecimal;
 
 /**
- * Представление книги в ответе API.
+ * Representation of a book in an API response.
  *
- * @param id              идентификатор
- * @param title           название
- * @param author          автор
+ * @param id              identifier
+ * @param title           title
+ * @param author          author
  * @param isbn            ISBN
- * @param genre           жанр
- * @param description     описание
- * @param publicationYear год издания
- * @param price           цена
- * @param stock           остаток на складе
+ * @param genre           genre
+ * @param description     description
+ * @param publicationYear publication year
+ * @param price           price
+ * @param stock           quantity in stock
  */
 public record BookResponse(
         Long id,
@@ -29,10 +29,10 @@ public record BookResponse(
         int stock) {
 
     /**
-     * Строит ответ из сущности.
+     * Builds a response from the entity.
      *
-     * @param b сущность книги
-     * @return DTO для клиента
+     * @param b book entity
+     * @return DTO for the client
      */
     public static BookResponse from(Book b) {
         return new BookResponse(b.getId(), b.getTitle(), b.getAuthor(), b.getIsbn(), b.getGenre(),

@@ -13,7 +13,7 @@ BUFFER = timedelta(minutes=10)
 
 
 class Tail:
-    """Отдаёт только новые полные строки и переживает ротацию файла."""
+    """Yields only new complete lines and survives file rotation."""
 
     def __init__(self, path):
         self.path, self.offset, self.inode = path, 0, None
@@ -49,7 +49,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="command", required=True)
     w = sub.add_parser("watch")
     w.add_argument("logfile")
-    w.add_argument("--baseline", help="журнал обычного трафика для модели аномалий")
+    w.add_argument("--baseline", help="log of normal traffic for the anomaly model")
     w.add_argument("--once", action="store_true")
     sub.add_parser("list")
     sub.add_parser("close").add_argument("id", type=int)
@@ -61,7 +61,7 @@ def main(argv=None):
             print(f"#{a['id']} [{a['status']}] {a['severity']:6} {a['rule']:12} {a['ip']:15} "
                   f"events={a['events']} {a['mitre']}")
     elif args.command == "close":
-        raise SystemExit(0 if store.close(args.id) else "алерт не найден")
+        raise SystemExit(0 if store.close(args.id) else "alert not found")
     else:
         model = None
         if args.baseline:

@@ -1,4 +1,4 @@
-"""Схемы запросов и ответов HTTP-API."""
+"""HTTP API request and response schemas."""
 
 from typing import Literal
 
@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 
 class BookDoc(BaseModel):
-    """Текстовые поля книги, по которым строится эмбеддинг."""
+    """Text fields of a book from which the embedding is built."""
 
     title: str = Field(min_length=1)
     author: str = Field(min_length=1)
@@ -16,26 +16,26 @@ class BookDoc(BaseModel):
 
 
 class BookIn(BookDoc):
-    """Книга с идентификатором из основной базы."""
+    """A book with its identifier from the main database."""
 
     id: int
 
 
 class BulkBooks(BaseModel):
-    """Пакет книг для индексации."""
+    """A batch of books to index."""
 
     books: list[BookIn] = Field(max_length=1000)
 
 
 class SearchRequest(BaseModel):
-    """Семантический поиск по тексту запроса."""
+    """Semantic search by query text."""
 
     query: str = Field(min_length=1, max_length=500)
     limit: int = Field(default=10, ge=1, le=50)
 
 
 class HistoryItem(BaseModel):
-    """Событие пользователя над книгой."""
+    """A user event on a book."""
 
     book_id: int
     event: Literal["view", "like", "purchase"]
@@ -43,7 +43,7 @@ class HistoryItem(BaseModel):
 
 
 class RecommendRequest(BaseModel):
-    """Запрос персональных рекомендаций по истории событий."""
+    """Request for personalized recommendations based on the event history."""
 
     history: list[HistoryItem] = Field(max_length=500)
     limit: int = Field(default=10, ge=1, le=50)
@@ -51,33 +51,33 @@ class RecommendRequest(BaseModel):
 
 
 class AskRequest(BaseModel):
-    """Вопрос ассистенту."""
+    """A question to the assistant."""
 
     question: str = Field(min_length=1, max_length=500)
 
 
 class HitOut(BaseModel):
-    """Книга и её оценка релевантности (косинусное сходство)."""
+    """A book and its relevance score (cosine similarity)."""
 
     id: int
     score: float
 
 
 class HitsResponse(BaseModel):
-    """Список найденных книг по убыванию релевантности."""
+    """List of found books in descending order of relevance."""
 
     hits: list[HitOut]
 
 
 class Source(HitOut):
-    """Книга, использованная как контекст ответа."""
+    """A book used as context for the answer."""
 
     title: str
     author: str
 
 
 class AskResponse(BaseModel):
-    """Ответ ассистента; answer равен None, если LLM не настроена."""
+    """The assistant's answer; answer is None if no LLM is configured."""
 
     answer: str | None
     llm_enabled: bool

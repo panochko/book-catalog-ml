@@ -7,15 +7,15 @@ import ru.itmo.catalog.domain.Book;
 import java.math.BigDecimal;
 
 /**
- * Параметры фильтрации каталога; незаполненные параметры игнорируются.
+ * Catalog filter parameters; blank parameters are ignored.
  *
- * @param title    подстрока названия без учёта регистра
- * @param author   подстрока автора без учёта регистра
- * @param genre    точный жанр без учёта регистра
- * @param minPrice минимальная цена
- * @param maxPrice максимальная цена
- * @param yearFrom минимальный год издания
- * @param yearTo   максимальный год издания
+ * @param title    title substring, case-insensitive
+ * @param author   author substring, case-insensitive
+ * @param genre    exact genre, case-insensitive
+ * @param minPrice minimum price
+ * @param maxPrice maximum price
+ * @param yearFrom minimum publication year
+ * @param yearTo   maximum publication year
  */
 public record BookFilter(
         String title,
@@ -27,9 +27,9 @@ public record BookFilter(
         Integer yearTo) {
 
     /**
-     * Собирает спецификацию из заполненных параметров.
+     * Builds a specification from the filled-in parameters.
      *
-     * @return спецификация для {@code findAll}
+     * @return specification for {@code findAll}
      */
     public Specification<Book> toSpecification() {
         return Specification.allOf(

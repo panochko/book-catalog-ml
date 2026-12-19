@@ -1,9 +1,9 @@
 package ru.itmo.catalog.dto;
 
 /**
- * Ответ на запись взаимодействия.
+ * Response to recording an interaction.
  *
- * @param id идентификатор записи
+ * @param id record identifier
  */
 public record InteractionResponse(Long id) {
 }

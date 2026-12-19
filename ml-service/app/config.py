@@ -1,4 +1,4 @@
-"""Настройки ML-сервиса из переменных окружения."""
+"""ML service settings from environment variables."""
 
 from functools import lru_cache
 from typing import Literal
@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    """Параметры сервиса; каждое поле читается из одноимённой переменной окружения."""
+    """Service parameters; each field is read from the environment variable of the same name."""
 
     qdrant_url: str | None = None
     qdrant_collection: str = "books"
@@ -23,5 +23,5 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    """Возвращает единственный экземпляр настроек."""
+    """Returns the single settings instance."""
     return Settings()

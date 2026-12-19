@@ -1,4 +1,4 @@
-"""Модели эмбеддингов: Hugging Face для продакшена и детерминированный хеширующий для тестов."""
+"""Embedding models: Hugging Face for production and a deterministic hashing one for tests."""
 
 import re
 import zlib
@@ -12,22 +12,22 @@ TOKEN = re.compile(r"\w+")
 
 
 class Embedder(Protocol):
-    """Превращает тексты в L2-нормированные векторы одной размерности."""
+    """Turns texts into L2-normalized vectors of a single dimension."""
 
     dim: int
 
     def embed_passages(self, texts: list[str]) -> np.ndarray:
-        """Эмбеддинги документов, матрица (len(texts), dim)."""
+        """Document embeddings, a (len(texts), dim) matrix."""
 
     def embed_query(self, text: str) -> np.ndarray:
-        """Эмбеддинг поискового запроса, вектор (dim,)."""
+        """Search query embedding, a (dim,) vector."""
 
 
 class HashEmbedder:
-    """Эмбеддер без модели: хеширование слов и символьных триграмм со знаком.
+    """Model-free embedder: signed hashing of words and character trigrams.
 
-    Улавливает лексическое сходство (в том числе разные формы слова), но не смысл.
-    Нужен для тестов, CI и запуска без загрузки весов.
+    Captures lexical similarity (including different forms of a word), but not meaning.
+    Used for tests, CI and running without downloading weights.
     """
 
     def __init__(self, dim: int = 384) -> None:
@@ -53,9 +53,9 @@ class HashEmbedder:
 
 
 class HfEmbedder:
-    """Эмбеддер на sentence-transformers.
+    """Embedder based on sentence-transformers.
 
-    Для моделей семейства e5 к запросам и документам добавляются префиксы «query: » и «passage: ».
+    For e5 family models, the "query: " and "passage: " prefixes are added to queries and documents.
     """
 
     def __init__(self, model_name: str) -> None:
@@ -77,5 +77,5 @@ class HfEmbedder:
 
 
 def build_embedder(settings: Settings) -> Embedder:
-    """Создаёт эмбеддер, выбранный в настройках."""
+    """Creates the embedder selected in the settings."""
     return HashEmbedder() if settings.embedder == "hash" else HfEmbedder(settings.embedding_model)

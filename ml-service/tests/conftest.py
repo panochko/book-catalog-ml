@@ -26,7 +26,7 @@ def embedder() -> HashEmbedder:
 
 @pytest.fixture
 def store(books, embedder) -> VectorStore:
-    """Хранилище в памяти с проиндексированным каталогом; id книги равен её позиции плюс один."""
+    """In-memory store with the catalog indexed; a book's id is its position plus one."""
     store = VectorStore(QdrantClient(":memory:"), "test", embedder.dim)
     texts = [". ".join(filter(None, (b["title"], b["author"], b["genre"], b["description"]))) for b in books]
     store.upsert(
@@ -43,8 +43,8 @@ def make_client(app) -> TestClient:
 
 @pytest.fixture
 def api(books):
-    """API с фейковой LLM, каталог проиндексирован через HTTP."""
-    app = create_app(settings(), llm=FakeListChatModel(responses=["Рекомендую [1]."]))
+    """API with a fake LLM, catalog indexed over HTTP."""
+    app = create_app(settings(), llm=FakeListChatModel(responses=["I recommend [1]."]))
     with TestClient(app) as client:
         payload = {"books": [{"id": i + 1, **book} for i, book in enumerate(books)]}
         assert client.put("/books", json=payload).json() == {"indexed": len(books)}

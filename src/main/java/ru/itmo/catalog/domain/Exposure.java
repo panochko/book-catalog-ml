@@ -18,7 +18,7 @@ import lombok.Setter;
 import java.time.Instant;
 
 /**
- * Участие пользователя в эксперименте: момент, когда он впервые получил рекомендации своей группы.
+ * A user's participation in the experiment: the moment they first received their group's recommendations.
  */
 @Entity
 @Table(name = "exposures", uniqueConstraints = @UniqueConstraint(
@@ -30,21 +30,21 @@ import java.time.Instant;
 @Builder
 public class Exposure {
 
-    /** Идентификатор. */
+    /** Identifier. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Внешний идентификатор пользователя. */
+    /** External user identifier. */
     @Column(name = "user_id", nullable = false, length = 64)
     private String userId;
 
-    /** Группа, в которую попал пользователь. */
+    /** Group the user was assigned to. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private Variant variant;
 
-    /** Момент первого показа. */
+    /** Moment of the first exposure. */
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 }

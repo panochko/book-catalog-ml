@@ -9,23 +9,23 @@ import ru.itmo.catalog.dto.VariantCount;
 import java.util.List;
 
 /**
- * Репозиторий участников эксперимента.
+ * Repository of experiment participants.
  */
 public interface ExposureRepository extends JpaRepository<Exposure, Long> {
 
     /**
-     * Проверяет, что пользователь уже учтён в группе.
+     * Checks whether the user is already counted in the group.
      *
-     * @param userId  идентификатор пользователя
-     * @param variant группа
-     * @return {@code true}, если запись есть
+     * @param userId  user identifier
+     * @param variant group
+     * @return {@code true} if a record exists
      */
     boolean existsByUserIdAndVariant(String userId, Variant variant);
 
     /**
-     * Число уникальных пользователей, получивших рекомендации, по группам.
+     * Number of unique users who received recommendations, by group.
      *
-     * @return число пользователей по группам
+     * @return number of users by group
      */
     @Query("""
             select new ru.itmo.catalog.dto.VariantCount(e.variant, count(distinct e.userId))

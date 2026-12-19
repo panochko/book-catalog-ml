@@ -5,11 +5,11 @@ import ru.itmo.catalog.domain.Variant;
 import java.util.List;
 
 /**
- * Рекомендации для пользователя.
+ * Recommendations for a user.
  *
- * @param variant      группа эксперимента; {@code null}, если пользователь без истории и в эксперименте не участвует
- * @param personalized {@code true}, если список построен ML-сервисом, а не взят из популярных
- * @param items        рекомендованные книги в порядке показа
+ * @param variant      experiment group; {@code null} if the user has no history and is not part of the experiment
+ * @param personalized {@code true} if the list was built by the ML service rather than taken from popular books
+ * @param items        recommended books in display order
  */
 public record RecommendationResponse(Variant variant, boolean personalized, List<ScoredBook> items) {
 }

@@ -21,7 +21,7 @@ import ru.itmo.catalog.dto.BookResponse;
 import ru.itmo.catalog.service.BookService;
 
 /**
- * REST-контроллер каталога книг.
+ * REST controller of the book catalog.
  */
 @RestController
 @RequestMapping("/api/books")
@@ -31,11 +31,11 @@ public class BookController {
     private final BookService service;
 
     /**
-     * Возвращает книги с фильтрацией, пагинацией и сортировкой.
+     * Returns books with filtering, pagination and sorting.
      *
-     * @param filter   параметры фильтрации из query-строки
-     * @param pageable параметры {@code page}, {@code size}, {@code sort}
-     * @return страница книг
+     * @param filter   filter parameters from the query string
+     * @param pageable {@code page}, {@code size}, {@code sort} parameters
+     * @return page of books
      */
     @GetMapping
     public Page<BookResponse> search(BookFilter filter, @PageableDefault(sort = "id") Pageable pageable) {
@@ -43,10 +43,10 @@ public class BookController {
     }
 
     /**
-     * Возвращает книгу по идентификатору.
+     * Returns a book by its identifier.
      *
-     * @param id идентификатор
-     * @return книга
+     * @param id identifier
+     * @return the book
      */
     @GetMapping("/{id}")
     public BookResponse get(@PathVariable Long id) {
@@ -54,10 +54,10 @@ public class BookController {
     }
 
     /**
-     * Создаёт книгу.
+     * Creates a book.
      *
-     * @param request данные книги
-     * @return созданная книга
+     * @param request book data
+     * @return the created book
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -66,11 +66,11 @@ public class BookController {
     }
 
     /**
-     * Полностью обновляет книгу.
+     * Fully updates a book.
      *
-     * @param id      идентификатор
-     * @param request новые данные
-     * @return обновлённая книга
+     * @param id      identifier
+     * @param request new data
+     * @return the updated book
      */
     @PutMapping("/{id}")
     public BookResponse update(@PathVariable Long id, @Valid @RequestBody BookRequest request) {
@@ -78,9 +78,9 @@ public class BookController {
     }
 
     /**
-     * Удаляет книгу.
+     * Deletes a book.
      *
-     * @param id идентификатор
+     * @param id identifier
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

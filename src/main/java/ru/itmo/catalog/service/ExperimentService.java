@@ -19,8 +19,8 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * A/B-эксперимент с рекомендациями: детерминированное разбиение пользователей и расчёт итогов.
- * Единица анализа — пользователь; в эксперименте участвуют пользователи с историей, анализ по назначенной группе.
+ * Recommendation A/B experiment: deterministic user split and result calculation.
+ * The unit of analysis is the user; users with history take part, analyzed by assigned group.
  */
 @Service
 public class ExperimentService {
@@ -33,11 +33,11 @@ public class ExperimentService {
     private final int treatmentPercent;
 
     /**
-     * Создаёт сервис.
+     * Creates the service.
      *
-     * @param exposures        репозиторий участников
-     * @param interactions     репозиторий взаимодействий
-     * @param treatmentPercent доля пользователей в тестовой группе, от 0 до 100
+     * @param exposures        participant repository
+     * @param interactions     interaction repository
+     * @param treatmentPercent share of users in the treatment group, from 0 to 100
      */
     public ExperimentService(ExposureRepository exposures, InteractionRepository interactions,
                              @Value("${experiment.treatment-percent:50}") int treatmentPercent) {
@@ -47,10 +47,10 @@ public class ExperimentService {
     }
 
     /**
-     * Назначает пользователя в группу по хешу идентификатора: один и тот же пользователь всегда в одной группе.
+     * Assigns a user to a group by a hash of the identifier: the same user is always in the same group.
      *
-     * @param userId идентификатор пользователя
-     * @return группа
+     * @param userId user identifier
+     * @return the group
      */
     public Variant assign(String userId) {
         byte[] key = (SALT + ":" + userId).getBytes(StandardCharsets.UTF_8);
@@ -59,10 +59,10 @@ public class ExperimentService {
     }
 
     /**
-     * Фиксирует первый показ рекомендаций пользователю; повторные и параллельные вызовы игнорируются.
+     * Records the first time recommendations are shown to a user; repeated and concurrent calls are ignored.
      *
-     * @param userId  идентификатор пользователя
-     * @param variant группа пользователя
+     * @param userId  user identifier
+     * @param variant user's group
      */
     public void recordExposure(String userId, Variant variant) {
         if (exposures.existsByUserIdAndVariant(userId, variant)) {
@@ -76,9 +76,9 @@ public class ExperimentService {
     }
 
     /**
-     * Считает итоги эксперимента.
+     * Computes the experiment results.
      *
-     * @return конверсии групп, прирост, p-value и доверительный интервал
+     * @return group conversions, lift, p-value and confidence interval
      */
     public ExperimentReport report() {
         Map<Variant, Long> exposed = counts(exposures.exposedUsers());

@@ -23,7 +23,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Бизнес-логика каталога книг.
+ * Business logic of the book catalog.
  */
 @Service
 @RequiredArgsConstructor
@@ -35,32 +35,32 @@ public class BookService {
     private final ApplicationEventPublisher events;
 
     /**
-     * Возвращает страницу книг, подходящих под фильтр.
+     * Returns a page of books matching the filter.
      *
-     * @param filter   параметры фильтрации
-     * @param pageable параметры пагинации и сортировки
-     * @return страница книг
+     * @param filter   filter parameters
+     * @param pageable pagination and sorting parameters
+     * @return page of books
      */
     public Page<BookResponse> search(BookFilter filter, Pageable pageable) {
         return repository.findAll(filter.toSpecification(), pageable).map(BookResponse::from);
     }
 
     /**
-     * Возвращает книгу по идентификатору.
+     * Returns a book by its identifier.
      *
-     * @param id идентификатор
-     * @return книга
-     * @throws EntityNotFoundException если книга не найдена
+     * @param id identifier
+     * @return the book
+     * @throws EntityNotFoundException if the book is not found
      */
     public BookResponse get(Long id) {
         return BookResponse.from(find(id));
     }
 
     /**
-     * Создаёт книгу и после фиксации транзакции отправляет её в векторный индекс.
+     * Creates a book and sends it to the vector index after the transaction commits.
      *
-     * @param request данные книги
-     * @return созданная книга
+     * @param request book data
+     * @return the created book
      */
     @Transactional
     public BookResponse create(BookRequest request) {
@@ -70,12 +70,12 @@ public class BookService {
     }
 
     /**
-     * Полностью обновляет книгу и её запись в векторном индексе.
+     * Fully updates a book and its vector index entry.
      *
-     * @param id      идентификатор
-     * @param request новые данные
-     * @return обновлённая книга
-     * @throws EntityNotFoundException если книга не найдена
+     * @param id      identifier
+     * @param request new data
+     * @return the updated book
+     * @throws EntityNotFoundException if the book is not found
      */
     @Transactional
     public BookResponse update(Long id, BookRequest request) {
@@ -85,10 +85,10 @@ public class BookService {
     }
 
     /**
-     * Удаляет книгу вместе с её взаимодействиями и записью в векторном индексе.
+     * Deletes a book along with its interactions and vector index entry.
      *
-     * @param id идентификатор
-     * @throws EntityNotFoundException если книга не найдена
+     * @param id identifier
+     * @throws EntityNotFoundException if the book is not found
      */
     @Transactional
     public void delete(Long id) {
@@ -99,10 +99,10 @@ public class BookService {
     }
 
     /**
-     * Сопоставляет результаты ML-сервиса с книгами из БД, сохраняя порядок; удалённые книги пропускаются.
+     * Matches ML service results with books from the DB, preserving order; deleted books are skipped.
      *
-     * @param hits результаты поиска или рекомендаций
-     * @return книги с оценками
+     * @param hits search or recommendation results
+     * @return books with scores
      */
     public List<ScoredBook> scored(List<MlClient.Hit> hits) {
         Map<Long, Book> byId = byId(hits.stream().map(MlClient.Hit::id).toList());
@@ -113,10 +113,10 @@ public class BookService {
     }
 
     /**
-     * Возвращает книги по идентификаторам без оценок, сохраняя порядок; несуществующие пропускаются.
+     * Returns books by identifiers without scores, preserving order; nonexistent ones are skipped.
      *
-     * @param ids идентификаторы книг
-     * @return книги
+     * @param ids book identifiers
+     * @return the books
      */
     public List<ScoredBook> unscored(List<Long> ids) {
         Map<Long, Book> byId = byId(ids);
@@ -132,6 +132,6 @@ public class BookService {
 
     private Book find(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Книга с id=" + id + " не найдена"));
+                .orElseThrow(() -> new EntityNotFoundException("Book with id=" + id + " not found"));
     }
 }

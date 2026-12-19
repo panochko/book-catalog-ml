@@ -13,7 +13,7 @@ import ru.itmo.catalog.dto.InteractionResponse;
 import ru.itmo.catalog.service.InteractionService;
 
 /**
- * REST-контроллер событий пользователей.
+ * REST controller for user events.
  */
 @RestController
 @RequestMapping("/api/interactions")
@@ -23,10 +23,10 @@ public class InteractionController {
     private final InteractionService service;
 
     /**
-     * Записывает взаимодействие пользователя с книгой.
+     * Records a user's interaction with a book.
      *
-     * @param request данные события
-     * @return идентификатор записи
+     * @param request event data
+     * @return record identifier
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

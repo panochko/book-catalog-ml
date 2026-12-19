@@ -21,7 +21,7 @@ import lombok.Setter;
 import java.time.Instant;
 
 /**
- * Взаимодействие пользователя с книгой: источник данных для рекомендаций и метрик эксперимента.
+ * A user's interaction with a book: the data source for recommendations and experiment metrics.
  */
 @Entity
 @Table(name = "interactions", indexes = {
@@ -35,36 +35,36 @@ import java.time.Instant;
 @Builder
 public class Interaction {
 
-    /** Идентификатор. */
+    /** Identifier. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Внешний идентификатор пользователя. */
+    /** External user identifier. */
     @Column(name = "user_id", nullable = false, length = 64)
     private String userId;
 
-    /** Книга. */
+    /** Book. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "book_id")
     private Book book;
 
-    /** Тип взаимодействия. */
+    /** Interaction type. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private InteractionType type;
 
-    /** Источник перехода. */
+    /** Traffic source. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private InteractionSource source;
 
-    /** Группа эксперимента, в рамках которой показана рекомендация; для обычных событий пусто. */
+    /** Experiment group in which the recommendation was shown; empty for regular events. */
     @Enumerated(EnumType.STRING)
     @Column(length = 16)
     private Variant variant;
 
-    /** Момент события. */
+    /** Moment of the event. */
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 }

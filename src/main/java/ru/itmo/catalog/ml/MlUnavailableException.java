@@ -1,15 +1,15 @@
 package ru.itmo.catalog.ml;
 
 /**
- * ML-сервис недоступен или вернул ошибку.
+ * The ML service is unavailable or returned an error.
  */
 public class MlUnavailableException extends RuntimeException {
 
     /**
-     * Создаёт исключение.
+     * Creates the exception.
      *
-     * @param message описание сбоя
-     * @param cause   исходная ошибка HTTP-клиента
+     * @param message failure description
+     * @param cause   original HTTP client error
      */
     public MlUnavailableException(String message, Throwable cause) {
         super(message, cause);

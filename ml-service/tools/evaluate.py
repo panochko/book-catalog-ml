@@ -1,9 +1,9 @@
-"""Оффлайн-оценка рекомендателей на синтетических данных.
+"""Offline evaluation of recommenders on synthetic data.
 
-Запуск из каталога ml-service: python -m tools.evaluate [--embedder hash|hf] [--users 200] [--k 10]
+Run from the ml-service directory: python -m tools.evaluate [--embedder hash|hf] [--users 200] [--k 10]
 
-Для каждого пользователя последняя «положительная» книга (like или purchase) скрывается, рекомендации строятся
-по предшествующей истории, а метрики показывают, насколько высоко в выдаче оказалась скрытая книга.
+For each user, the last "positive" book (like or purchase) is held out, recommendations are built
+from the preceding history, and the metrics show how high the held-out book ranked in the results.
 """
 
 import argparse
@@ -24,7 +24,7 @@ HALF_LIFE_DAYS = 30.0
 
 
 def split(events: list[Event]) -> list[tuple[list[Event], Event]]:
-    """Пары (история, скрытое событие); пользователи без подходящей скрытой книги пропускаются."""
+    """(history, held-out event) pairs; users without a suitable held-out book are skipped."""
     by_user: dict[str, list[Event]] = defaultdict(list)
     for event in events:
         by_user[event.user].append(event)
@@ -41,7 +41,7 @@ def split(events: list[Event]) -> list[tuple[list[Event], Event]]:
 
 
 def popularity_ranking(events: list[Event], held_out: list[Event]) -> list[int]:
-    """Книги по убыванию суммарного веса событий, без скрытых."""
+    """Books in descending order of total event weight, excluding held-out events."""
     hidden = set(map(id, held_out))
     scores: dict[int, float] = defaultdict(float)
     for event in events:
@@ -51,12 +51,12 @@ def popularity_ranking(events: list[Event], held_out: list[Event]) -> list[int]:
 
 
 def to_history(history: list[Event], now_age: float) -> list[HistoryItem]:
-    """События в формате API; давность отсчитывается от момента скрытого события."""
+    """Events in the API format; age is measured from the moment of the held-out event."""
     return [HistoryItem(book_id=e.book + 1, event=e.kind, age_days=max(e.age_days - now_age, 0.0)) for e in history]
 
 
 def metrics(ranked: list[list[int]], targets: list[int], vectors: np.ndarray, catalog_size: int, k: int) -> dict:
-    """HitRate@k, NDCG@k, покрытие каталога и среднее попарное расстояние внутри выдачи."""
+    """HitRate@k, NDCG@k, catalog coverage and mean pairwise distance within the results."""
     hits, ndcg, diversity, seen = [], [], [], set()
     for items, target in zip(ranked, targets):
         items = items[:k]

@@ -3,22 +3,22 @@ package ru.itmo.catalog.dto;
 import ru.itmo.catalog.domain.Variant;
 
 /**
- * Показатели одной группы эксперимента.
+ * Metrics of one experiment group.
  *
- * @param variant         группа
- * @param exposedUsers    пользователи, которым показали рекомендации
- * @param convertedUsers  пользователи, перешедшие хотя бы в одну рекомендованную книгу после показа
- * @param conversionRate  доля конвертировавшихся
+ * @param variant         group
+ * @param exposedUsers    users who were shown recommendations
+ * @param convertedUsers  users who opened at least one recommended book after exposure
+ * @param conversionRate  share of converted users
  */
 public record VariantStats(Variant variant, long exposedUsers, long convertedUsers, double conversionRate) {
 
     /**
-     * Считает конверсию группы.
+     * Computes a group's conversion.
      *
-     * @param variant   группа
-     * @param exposed   число пользователей с показом
-     * @param converted число пользователей с переходом
-     * @return показатели группы
+     * @param variant   group
+     * @param exposed   number of exposed users
+     * @param converted number of users who clicked through
+     * @return group metrics
      */
     public static VariantStats of(Variant variant, long exposed, long converted) {
         return new VariantStats(variant, exposed, converted, exposed == 0 ? 0.0 : (double) converted / exposed);

@@ -1,13 +1,13 @@
 package ru.itmo.catalog.domain;
 
 /**
- * Группа A/B-эксперимента с рекомендациями.
+ * Group of the recommendation A/B experiment.
  */
 public enum Variant {
 
-    /** Контрольная группа: самые популярные книги. */
+    /** Control group: the most popular books. */
     CONTROL,
 
-    /** Тестовая группа: персональные рекомендации ML-сервиса. */
+    /** Treatment group: personalized recommendations from the ML service. */
     TREATMENT
 }

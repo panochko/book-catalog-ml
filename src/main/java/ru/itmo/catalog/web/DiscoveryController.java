@@ -23,7 +23,7 @@ import ru.itmo.catalog.service.RecommendationService;
 import java.util.List;
 
 /**
- * REST-контроллер ML-функций: семантический поиск, похожие книги, рекомендации и ассистент.
+ * REST controller for ML features: semantic search, similar books, recommendations and the assistant.
  */
 @RestController
 @RequestMapping("/api")
@@ -34,11 +34,11 @@ public class DiscoveryController {
     private final RecommendationService recommendations;
 
     /**
-     * Ищет книги по смыслу запроса.
+     * Searches for books by the meaning of the query.
      *
-     * @param q     запрос на естественном языке
-     * @param limit максимум результатов
-     * @return книги по убыванию релевантности
+     * @param q     query in natural language
+     * @param limit maximum number of results
+     * @return books in descending order of relevance
      */
     @GetMapping("/books/semantic-search")
     public List<ScoredBook> semanticSearch(@RequestParam @NotBlank @Size(max = 500) String q,
@@ -47,11 +47,11 @@ public class DiscoveryController {
     }
 
     /**
-     * Возвращает книги, похожие на заданную.
+     * Returns books similar to the given one.
      *
-     * @param id    идентификатор книги
-     * @param limit максимум результатов
-     * @return похожие книги
+     * @param id    book identifier
+     * @param limit maximum number of results
+     * @return similar books
      */
     @GetMapping("/books/{id}/similar")
     public List<ScoredBook> similar(@PathVariable Long id,
@@ -60,11 +60,11 @@ public class DiscoveryController {
     }
 
     /**
-     * Возвращает рекомендации для пользователя и фиксирует его участие в эксперименте.
+     * Returns recommendations for a user and records their participation in the experiment.
      *
-     * @param userId идентификатор пользователя
-     * @param limit  сколько книг вернуть
-     * @return рекомендации
+     * @param userId user identifier
+     * @param limit  how many books to return
+     * @return recommendations
      */
     @GetMapping("/recommendations")
     public RecommendationResponse recommendations(@RequestParam @NotBlank @Size(max = 64) String userId,
@@ -73,10 +73,10 @@ public class DiscoveryController {
     }
 
     /**
-     * Отвечает на вопрос о каталоге.
+     * Answers a question about the catalog.
      *
-     * @param request вопрос
-     * @return ответ и книги-источники
+     * @param request question
+     * @return the answer and source books
      */
     @PostMapping("/assistant/ask")
     public AskResponse ask(@Valid @RequestBody AskRequest request) {

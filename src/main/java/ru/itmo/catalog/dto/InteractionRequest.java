@@ -12,14 +12,14 @@ import ru.itmo.catalog.domain.Variant;
 import java.time.Instant;
 
 /**
- * Тело запроса на запись взаимодействия пользователя с книгой.
+ * Request body for recording a user's interaction with a book.
  *
- * @param userId     внешний идентификатор пользователя
- * @param bookId     идентификатор книги
- * @param type       тип взаимодействия
- * @param source     источник; по умолчанию {@code CATALOG}
- * @param variant    группа эксперимента, обязательна для источника {@code RECOMMENDATION}
- * @param occurredAt момент события; по умолчанию текущий, нужен для импорта истории
+ * @param userId     external user identifier
+ * @param bookId     book identifier
+ * @param type       interaction type
+ * @param source     source; defaults to {@code CATALOG}
+ * @param variant    experiment group, required for the {@code RECOMMENDATION} source
+ * @param occurredAt moment of the event; defaults to now, used for importing history
  */
 public record InteractionRequest(
         @NotBlank @Size(max = 64) String userId,
@@ -30,11 +30,11 @@ public record InteractionRequest(
         @PastOrPresent Instant occurredAt) {
 
     /**
-     * Проверяет, что для перехода из рекомендаций указана группа эксперимента.
+     * Checks that the experiment group is set for a visit from recommendations.
      *
-     * @return {@code true}, если запрос корректен
+     * @return {@code true} if the request is valid
      */
-    @AssertTrue(message = "Для источника RECOMMENDATION нужно указать variant")
+    @AssertTrue(message = "variant is required for the RECOMMENDATION source")
     public boolean isVariantSpecified() {
         return source != InteractionSource.RECOMMENDATION || variant != null;
     }

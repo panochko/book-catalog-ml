@@ -21,10 +21,10 @@
   <rect x="840" y="65" width="120" height="50" rx="8" fill="#f0f7ff" stroke="#0969da" stroke-width="1.5"/>
 
   <g fill="#24292f" text-anchor="middle" dominant-baseline="middle">
-    <text x="80" y="90">Клиент</text>
+    <text x="80" y="90">Client</text>
     <text x="305" y="80" font-weight="600">Spring Boot</text>
-    <text x="305" y="104" font-size="13" fill="#57606a">REST API · A/B-эксперимент</text>
-    <text x="625" y="80" font-weight="600">ML-сервис</text>
+    <text x="305" y="104" font-size="13" fill="#57606a">REST API · A/B experiment</text>
+    <text x="625" y="80" font-weight="600">ML service</text>
     <text x="625" y="104" font-size="13" fill="#57606a">FastAPI · HF · LangGraph</text>
     <text x="900" y="90">Qdrant</text>
     <text x="305" y="230">PostgreSQL</text>
@@ -44,11 +44,11 @@
   <g fill="#57606a" font-size="13" text-anchor="middle">
     <text x="164" y="80">HTTP / JSON</text>
     <text x="464" y="80">HTTP</text>
-    <text x="784" y="80">векторы</text>
+    <text x="784" y="80">vectors</text>
   </g>
   <g fill="#57606a" font-size="13">
     <text x="318" y="172">JPA</text>
-    <text x="638" y="172" fill="#0969da">RAG-контекст</text>
+    <text x="638" y="172" fill="#0969da">RAG context</text>
   </g>
-  <text x="464" y="152" font-size="12" fill="#57606a" text-anchor="middle">индексация · поиск · рекомендации</text>
+  <text x="464" y="152" font-size="12" fill="#57606a" text-anchor="middle">indexing · search · recommendations</text>
 </svg>

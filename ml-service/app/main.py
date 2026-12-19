@@ -1,4 +1,4 @@
-"""HTTP-API ML-сервиса: индексация книг, семантический поиск, рекомендации и RAG-ассистент."""
+"""HTTP API of the ML service: book indexing, semantic search, recommendations and the RAG assistant."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -32,7 +32,7 @@ log = logging.getLogger(__name__)
 
 @dataclass
 class Services:
-    """Объекты, создаваемые при старте и общие для всех запросов."""
+    """Objects created at startup and shared by all requests."""
 
     settings: Settings
     embedder: Embedder
@@ -42,7 +42,7 @@ class Services:
 
 
 def build_llm(settings: Settings) -> BaseChatModel | None:
-    """Клиент OpenAI-совместимого API (OpenAI, vLLM, Ollama); None, если ключ не задан."""
+    """Client for an OpenAI-compatible API (OpenAI, vLLM, Ollama); None if no key is set."""
     if not settings.openai_api_key:
         return None
     from langchain_openai import ChatOpenAI
@@ -58,19 +58,19 @@ def build_llm(settings: Settings) -> BaseChatModel | None:
 
 
 def document_text(book: BookDoc) -> str:
-    """Текст книги для эмбеддинга."""
+    """Book text for the embedding."""
     return ". ".join(part for part in (book.title, book.author, book.genre, book.description) if part)
 
 
 def to_hits(hits: list[Hit]) -> HitsResponse:
-    """Преобразует результаты поиска в ответ API."""
+    """Converts search results into an API response."""
     return HitsResponse(hits=[HitOut(id=hit.id, score=hit.score) for hit in hits])
 
 
 def create_app(
     settings: Settings | None = None, embedder: Embedder | None = None, llm: BaseChatModel | None = None
 ) -> FastAPI:
-    """Создаёт приложение; embedder и llm можно подменить, например в тестах."""
+    """Creates the application; embedder and llm can be replaced, for example in tests."""
     settings = settings or get_settings()
 
     @asynccontextmanager
@@ -102,7 +102,7 @@ def create_app(
 
     @app.get("/health")
     def health(svc: Svc) -> dict:
-        """Состояние сервиса и число проиндексированных книг."""
+        """Service status and number of indexed books."""
         return {
             "status": "ok",
             "embedder": type(svc.embedder).__name__,
@@ -112,50 +112,50 @@ def create_app(
 
     @app.put("/books")
     def upsert_books(payload: BulkBooks, svc: Svc) -> dict:
-        """Индексирует пакет книг."""
+        """Indexes a batch of books."""
         if payload.books:
             index(svc, payload.books)
         return {"indexed": len(payload.books)}
 
     @app.put("/books/{book_id}", status_code=204)
     def upsert_book(book_id: int, book: BookDoc, svc: Svc) -> Response:
-        """Индексирует одну книгу."""
+        """Indexes a single book."""
         index(svc, [BookIn(id=book_id, **book.model_dump())])
         return Response(status_code=204)
 
     @app.delete("/books/{book_id}", status_code=204)
     def delete_book(book_id: int, svc: Svc) -> Response:
-        """Удаляет книгу из индекса."""
+        """Removes a book from the index."""
         svc.store.delete(book_id)
         return Response(status_code=204)
 
     @app.post("/search")
     def search(request: SearchRequest, svc: Svc) -> HitsResponse:
-        """Семантический поиск по смыслу запроса."""
+        """Semantic search by the meaning of the query."""
         return to_hits(svc.store.search(svc.embedder.embed_query(request.query), request.limit))
 
     @app.get("/books/{book_id}/similar")
     def similar(book_id: int, svc: Svc, limit: Annotated[int, Query(ge=1, le=50)] = 10) -> HitsResponse:
-        """Книги, похожие на заданную."""
+        """Books similar to the given one."""
         hits = svc.store.similar(book_id, limit)
         if hits is None:
-            raise HTTPException(404, f"Книга {book_id} не проиндексирована")
+            raise HTTPException(404, f"Book {book_id} is not indexed")
         return to_hits(hits)
 
     @app.post("/recommend")
     def recommend_books(request: RecommendRequest, svc: Svc) -> HitsResponse:
-        """Персональные рекомендации по истории; пустой список для холодного старта."""
+        """Personalized recommendations based on history; an empty list for a cold start."""
         hits = recommend(svc.store, request.history, request.limit, request.diversity, svc.settings.history_half_life_days)
         return to_hits(hits)
 
     @app.post("/ask")
     def ask(request: AskRequest, svc: Svc) -> AskResponse:
-        """Ответ ассистента на вопрос о каталоге с указанием использованных книг."""
+        """The assistant's answer to a question about the catalog, listing the books used."""
         try:
             state = svc.rag.invoke({"question": request.question, "sources": [], "answer": None})
         except Exception as error:
-            log.exception("Ошибка RAG-ассистента")
-            raise HTTPException(502, "Не удалось получить ответ ассистента") from error
+            log.exception("RAG assistant error")
+            raise HTTPException(502, "Failed to get an answer from the assistant") from error
         sources = [
             Source(id=hit.id, score=hit.score, title=hit.payload["title"], author=hit.payload["author"])
             for hit in state["sources"]

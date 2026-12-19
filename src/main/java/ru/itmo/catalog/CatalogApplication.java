@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import static org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO;
 
 /**
- * Точка входа REST-сервиса каталога книг с семантическим поиском и рекомендациями.
+ * Entry point of the book catalog REST service with semantic search and recommendations.
  */
 @SpringBootApplication
 @EnableAsync
@@ -16,9 +16,9 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 public class CatalogApplication {
 
     /**
-     * Запускает приложение.
+     * Starts the application.
      *
-     * @param args аргументы командной строки
+     * @param args command-line arguments
      */
     public static void main(String[] args) {
         SpringApplication.run(CatalogApplication.class, args);

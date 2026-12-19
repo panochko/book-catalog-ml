@@ -18,16 +18,16 @@ import ru.itmo.catalog.ml.MlUnavailableException;
 import java.util.stream.Collectors;
 
 /**
- * Преобразует исключения в ответы формата RFC 9457 ({@link ProblemDetail}).
+ * Converts exceptions into RFC 9457 responses ({@link ProblemDetail}).
  */
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
-     * Книга не найдена.
+     * Book not found.
      *
-     * @param e исключение
-     * @return ответ 404
+     * @param e exception
+     * @return 404 response
      */
     @ExceptionHandler(EntityNotFoundException.class)
     public ProblemDetail notFound(EntityNotFoundException e) {
@@ -35,30 +35,30 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
-     * Нарушено ограничение БД, например уникальность ISBN.
+     * A database constraint was violated, for example ISBN uniqueness.
      *
-     * @param e исключение
-     * @return ответ 409
+     * @param e exception
+     * @return 409 response
      */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail conflict(DataIntegrityViolationException e) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Книга с таким ISBN уже существует");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "A book with this ISBN already exists");
     }
 
     /**
-     * ML-сервис недоступен: поиск по смыслу, ассистент и индексация временно не работают, остальное API живо.
+     * The ML service is unavailable: semantic search, the assistant and indexing are temporarily down, the rest of the API works.
      *
-     * @param e исключение
-     * @return ответ 503
+     * @param e exception
+     * @return 503 response
      */
     @ExceptionHandler(MlUnavailableException.class)
     public ProblemDetail mlUnavailable(MlUnavailableException e) {
         logger.warn(e.getMessage());
-        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "ML-сервис временно недоступен");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "ML service is temporarily unavailable");
     }
 
     /**
-     * Ошибки валидации тела запроса с перечнем невалидных полей.
+     * Request body validation errors with a list of invalid fields.
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(

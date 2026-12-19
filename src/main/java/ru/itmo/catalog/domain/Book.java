@@ -14,7 +14,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 /**
- * Книга в каталоге.
+ * A book in the catalog.
  */
 @Entity
 @Table(name = "books", indexes = {
@@ -26,38 +26,38 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class Book {
 
-    /** Идентификатор. */
+    /** Identifier. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Название. */
+    /** Title. */
     @Column(nullable = false)
     private String title;
 
-    /** Автор. */
+    /** Author. */
     @Column(nullable = false)
     private String author;
 
-    /** Уникальный ISBN. */
+    /** Unique ISBN. */
     @Column(unique = true, length = 20)
     private String isbn;
 
-    /** Жанр. */
+    /** Genre. */
     private String genre;
 
-    /** Описание; по нему строится семантический индекс. */
+    /** Description; the semantic index is built from it. */
     @Column(length = 5000)
     private String description;
 
-    /** Год издания. */
+    /** Publication year. */
     private Integer publicationYear;
 
-    /** Цена. */
+    /** Price. */
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    /** Остаток на складе. */
+    /** Quantity in stock. */
     @Column(nullable = false)
     private int stock;
 }
